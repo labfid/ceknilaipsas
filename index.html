@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Nilai PSAS & Rekap Tugas Hadis - Kelas X</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #ffffff !important;
+            }
+            .print-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ================= HEADER MINIMALIS ================= -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div id="header-logo-container" class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0 font-bold text-sm overflow-hidden">
+                    HD
+                </div>
+                <div class="min-w-0">
+                    <h1 id="header-madrasah" class="font-bold text-slate-900 text-xs sm:text-sm truncate">
+                        MADRASAH ALIYAH AL-HIDAYAH
+                    </h1>
+                    <p class="text-[11px] text-slate-500 truncate">
+                        Pengumuman PSAS & Rekap Tugas Kelas X
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tombol Bantuan & Pengaturan Admin -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="openTeacherDashboard()" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold flex items-center gap-1.5 transition">
+                    <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    <span class="hidden sm:inline">Rekap Guru</span>
+                </button>
+                <button onclick="openModal('guide-modal')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+                    <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    <span class="hidden sm:inline">Spreadsheet</span>
+                </button>
+                <button onclick="openSettingsModal()" title="Pengaturan Koneksi & WhatsApp" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= KONTEN UTAMA ================= -->
+    <main class="flex-1 max-w-2xl w-full mx-auto px-4 py-8 sm:py-12">
+
+        <!-- VIEW 1: HALAMAN PENCARIAN (UTAMA) -->
+        <section id="search-view" class="space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="text-center mb-6">
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold mb-2">
+                        Mapel Hadis & Kejamiyyahan • Kelas X
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+                        Cek Nilai PSAS & Tugas Harian
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                        Masukkan Nomor Peserta PSAS Anda untuk melihat hasil ujian dan ketuntasan tugas Hadis serta Kejamiyyahan.
+                    </p>
+                </div>
+
+                <form onsubmit="handleSearch(event)" class="space-y-4">
+                    <div>
+                        <label for="input-no-peserta" class="block text-xs font-bold text-slate-700 mb-1.5">
+                            Nomor Peserta PSAS
+                        </label>
+                        <input
+                            type="text"
+                            id="input-no-peserta"
+                            placeholder="Contoh: PSAS-X-001"
+                            autocomplete="off"
+                            required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 font-semibold uppercase tracking-wider focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 transition"
+                        >
+                    </div>
+
+                    <!-- Pesan Error -->
+                    <div id="search-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
+
+                    <button
+                        type="submit"
+                        id="btn-search"
+                        class="w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition flex items-center justify-center gap-2"
+                    >
+                        <span>Lihat Hasil</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </button>
+                </form>
+
+                <!-- Status Koneksi & Data Demo -->
+                <div class="mt-6 pt-5 border-t border-slate-100">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span id="connection-badge" class="inline-flex items-center gap-1.5 text-slate-500 font-medium">
+                            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                            Menunggu Koneksi Spreadsheet
+                        </span>
+                        <span class="text-[11px] text-slate-400">
+                            Pastikan Nomor Peserta sesuai kartu ujian
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: HALAMAN HASIL PENILAIAN (TERSEMBUNYI AWALNYA) -->
+        <section id="result-view" class="hidden space-y-5">
+            <!-- Navigasi Atas Hasil -->
+            <div class="flex items-center justify-between gap-2 no-print">
+                <button onclick="resetToSearch()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    <span>Cari Nomor Lain</span>
+                </button>
+
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    <span>Cetak / Simpan PDF</span>
+                </button>
+            </div>
+
+            <!-- Kartu Utama Hasil Santri -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-card">
+                <!-- Header Identitas Santri -->
+                <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span id="res-mapel-subtitle" class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+                            Hasil Penilaian Mata Pelajaran Hadis
+                        </span>
+                        <h2 id="res-nama" class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">-</h2>
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 mt-1">
+                            <span>No. Peserta: <strong id="res-no-peserta" class="font-mono text-slate-700">-</strong></span>
+                            <span>•</span>
+                            <span>Kelas: <strong id="res-kelas" class="text-slate-700">-</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Kotak Nilai PSAS -->
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-5 py-3 text-center shrink-0">
+                        <span id="res-psas-label" class="block text-[11px] font-bold uppercase text-emerald-700">Nilai PSAS Hadis</span>
+                        <span id="res-nilai-psas" class="text-3xl font-black text-emerald-900">0</span>
+                    </div>
+                </div>
+
+                <!-- Bar Tab Dinamis (Muncul jika santri diajar 2 mapel) -->
+                <div id="subject-tabs-bar" class="hidden px-5 pt-3 bg-slate-50 border-b border-slate-200 flex gap-2 no-print">
+                    <button type="button" id="tab-btn-hadis" onclick="switchSubjectTab('hadis')" class="flex-1 py-2.5 px-4 rounded-t-xl text-xs sm:text-sm font-bold border-t border-x transition flex items-center justify-center gap-2 bg-white text-emerald-800 border-slate-200 -mb-px">
+                        <span id="tab-dot-hadis" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>Mapel Hadis</span>
+                    </button>
+                    <button type="button" id="tab-btn-kejamiyyahan" onclick="switchSubjectTab('kejamiyyahan')" class="flex-1 py-2.5 px-4 rounded-t-xl text-xs sm:text-sm font-bold border-t border-x transition flex items-center justify-center gap-2 bg-slate-100/80 text-slate-500 border-transparent hover:text-slate-800">
+                        <span id="tab-dot-kejamiyyahan" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>Mapel Kejamiyyahan</span>
+                    </button>
+                </div>
+
+                <!-- Bar Mapel Tunggal (Muncul jika santri hanya diajar 1 mapel) -->
+                <div id="single-subject-bar" class="hidden px-5 py-2.5 bg-sky-50/70 border-b border-sky-100 flex items-center justify-between">
+                    <span id="single-subject-label" class="text-xs font-bold text-sky-900">Mata Pelajaran: Kejamiyyahan</span>
+                    <span class="text-[11px] text-sky-700">Kelas Khusus Mapel Kejamiyyahan</span>
+                </div>
+
+                <!-- Rincian Ketuntasan Tugas -->
+                <div class="p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 id="res-tasks-heading" class="text-xs sm:text-sm font-bold text-slate-800">
+                            Rekap Ketuntasan Tugas Harian
+                        </h3>
+                        <span id="res-badge-keseluruhan" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                            Semua Tugas Tuntas
+                        </span>
+                    </div>
+
+                    <div id="tasks-list" class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+                        <!-- Item tugas dirender melalui JS -->
+                    </div>
+
+                    <!-- Kotak Catatan Guru & Tombol WhatsApp -->
+                    <div id="teacher-note-box" class="mt-5 p-4 rounded-xl border border-emerald-200 bg-emerald-50/60 text-emerald-900 text-xs leading-relaxed">
+                        <!-- Catatan dirender melalui JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="py-5 text-center text-[11px] text-slate-400 no-print">
+        Sistem Informasi Nilai PSAS & Rekap Tugas Hadis & Kejamiyyahan Kelas X
+    </footer>
+
+    <!-- ================= MODAL 1: PENGATURAN KONEKSI ================= -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-lg overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="font-bold text-sm text-slate-900">Pengaturan Sistem & Koneksi</h3>
+                <button onclick="closeModal('settings-modal')" class="text-slate-400 hover:text-slate-700 p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Form Verifikasi PIN Pengaturan -->
+            <div id="settings-auth-view" class="p-6 flex flex-col items-center justify-center text-center">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                </div>
+                <h4 class="font-bold text-slate-900 text-base">Verifikasi Akses Pengaturan</h4>
+                <p class="text-xs text-slate-500 mt-1 max-w-xs">Masukkan PIN Guru untuk mengubah konfigurasi sistem (PIN default: <code class="font-bold text-slate-700">1234</code>).</p>
+                <form onsubmit="verifySettingsPin(event)" class="mt-4 w-full max-w-xs space-y-3">
+                    <input type="password" id="settings-pin-input" placeholder="Masukkan PIN..." class="w-full px-4 py-2.5 text-center tracking-widest font-bold rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600">
+                    <p id="settings-pin-error" class="hidden text-xs text-rose-600 font-semibold">PIN salah! Silakan coba lagi.</p>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold transition">
+                        Buka Pengaturan
+                    </button>
+                </form>
+            </div>
+
+            <!-- Konten Form Pengaturan (Terbuka setelah PIN benar) -->
+            <div id="settings-form-view" class="hidden">
+                <div class="p-5 space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Nama Madrasah</label>
+                        <input type="text" id="input-madrasah" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600" placeholder="MADRASAH ALIYAH AL-HIDAYAH">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">URL Logo Madrasah (Opsional)</label>
+                        <input type="url" id="input-logo-url" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:border-emerald-600" placeholder="https://example.com/logo-madrasah.png">
+                        <p class="text-[11px] text-slate-400 mt-1">Isi link gambar logo (.png/.jpg/.svg) atau kosongkan untuk memakai inisial <strong>HD</strong>.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Nomor WhatsApp Guru (Format 628...)</label>
+                        <input type="text" id="input-wa-guru" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:border-emerald-600" placeholder="6281234567890">
+                        <p class="text-[11px] text-slate-400 mt-1">Otomatis tersimpan ke tab <strong>Pengaturan</strong> di Spreadsheet saat terhubung.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">PIN Akses Guru (Pengaturan & Rekap)</label>
+                        <input type="password" id="input-teacher-pin" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:border-emerald-600" placeholder="Default: 1234">
+                        <p class="text-[11px] text-slate-400 mt-1">Otomatis tersimpan ke tab <strong>Pengaturan</strong> di Spreadsheet saat terhubung.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">URL Web App Google Apps Script</label>
+                        <input type="url" id="input-script-url" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:border-emerald-600" placeholder="https://script.google.com/macros/s/.../exec">
+                        <p class="text-[11px] text-slate-400 mt-1">Kosongkan jika ingin memakai Data Demo.</p>
+                    </div>
+
+                    <div id="settings-saved-msg" class="hidden p-2.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-semibold text-center">
+                        Pengaturan berhasil disimpan!
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 px-5 py-3 border-t border-slate-100 flex justify-end gap-2">
+                    <button onclick="closeModal('settings-modal')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition">
+                        Batal
+                    </button>
+                    <button id="btn-save-settings" onclick="saveSettings()" class="px-4 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
+                        Simpan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 2: TEMPLATE & PANDUAN SPREADSHEET ================= -->
+    <div id="guide-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col border border-slate-200 shadow-lg overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between shrink-0">
+                <h3 class="font-bold text-sm text-slate-900">Template & Kode Google Sheets</h3>
+                <button onclick="closeModal('guide-modal')" class="text-slate-400 hover:text-slate-700 p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-5 text-xs text-slate-700">
+                <!-- Langkah 1: Struktur 2 Tab Sheet Terpisah -->
+                <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-4">
+                    <div>
+                        <h4 class="font-bold text-emerald-900 text-sm">1. Buat 2 Tab Sheet di Google Sheets (Sesuai Pembagian Kelas)</h4>
+                        <p class="text-slate-600 leading-relaxed mt-1">
+                            Buat dua tab bawah di file Spreadsheet Anda dengan nama persis <code class="bg-white px-1.5 py-0.5 rounded font-bold text-emerald-800 border border-emerald-200">Hadis</code> (untuk 4 kelas) dan <code class="bg-white px-1.5 py-0.5 rounded font-bold text-sky-800 border border-sky-200">Kejamiyyahan</code> (untuk 9 kelas). Sistem akan menggabungkannya otomatis berdasarkan <strong>No_Peserta</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Template Tab 1: Hadis -->
+                    <div class="space-y-2 pt-2 border-t border-emerald-200/70">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-bold text-emerald-900">Tab 1: <code class="bg-white px-1.5 py-0.5 rounded">Hadis</code> (10 Kolom: A – J, Khusus 4 Kelas)</span>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="copySheetTemplate('hadis')" id="btn-copy-hadis" class="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold transition">
+                                    Salin Tabel Hadis
+                                </button>
+                                <button onclick="downloadCsvTemplate('hadis')" class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold transition">
+                                    Unduh CSV Hadis
+                                </button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto bg-white rounded-lg border border-emerald-200">
+                            <table class="w-full text-left border-collapse text-[11px] whitespace-nowrap">
+                                <thead>
+                                    <tr class="bg-emerald-100/70 text-emerald-950 font-mono">
+                                        <th class="p-1.5 border-r">A: No_Peserta</th>
+                                        <th class="p-1.5 border-r">B: Nama_Santri</th>
+                                        <th class="p-1.5 border-r">C: Kelas</th>
+                                        <th class="p-1.5 border-r">D: Nilai_PSAS</th>
+                                        <th class="p-1.5 border-r">E: ASTS</th>
+                                        <th class="p-1.5 border-r">F: Tugas_Pribadi</th>
+                                        <th class="p-1.5 border-r">G: Tugas_Kelompok</th>
+                                        <th class="p-1.5 border-r">H: Tugas_Mencatat</th>
+                                        <th class="p-1.5 border-r">I: Jml_Hafalan</th>
+                                        <th class="p-1.5">J: No_Hadis_Disetor</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="font-mono text-slate-600 divide-y">
+                                    <tr>
+                                        <td class="p-1.5 border-r">PSAS-X-001</td>
+                                        <td class="p-1.5 border-r">Ahmad Fauzan</td>
+                                        <td class="p-1.5 border-r">X-A</td>
+                                        <td class="p-1.5 border-r">88</td>
+                                        <td class="p-1.5 border-r">TUNTAS</td>
+                                        <td class="p-1.5 border-r">TUNTAS</td>
+                                        <td class="p-1.5 border-r">TUNTAS</td>
+                                        <td class="p-1.5 border-r">TUNTAS</td>
+                                        <td class="p-1.5 border-r">8</td>
+                                        <td class="p-1.5">1, 2, 3, 4, 5, 6, 7, 8</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-1.5 border-r">PSAS-X-002</td>
+                                        <td class="p-1.5 border-r">Siti Aisyah</td>
+                                        <td class="p-1.5 border-r">X-B</td>
+                                        <td class="p-1.5 border-r">68</td>
+                                        <td class="p-1.5 border-r">TUNTAS</td>
+                                        <td class="p-1.5 border-r">TUNTAS</td>
+                                        <td class="p-1.5 border-r">BELUM</td>
+                                        <td class="p-1.5 border-r">BELUM</td>
+                                        <td class="p-1.5 border-r">4</td>
+                                        <td class="p-1.5">1, 2, 4, 6</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-[11px] text-emerald-800">
+                            <strong>Tips Kolom J (<code class="bg-white px-1 rounded">No_Hadis_Disetor</code>):</strong> Isi nomor hadis yang sudah disetorkan dipisah koma (contoh: <code class="bg-white px-1 rounded">1, 2, 4, 6</code>). Jika Kolom I dikosongkan, sistem otomatis menghitung jumlah dari Kolom J.
+                        </p>
+                    </div>
+
+                    <!-- Template Tab 2: Kejamiyyahan -->
+                    <div class="space-y-2 pt-2 border-t border-emerald-200/70">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-bold text-sky-900">Tab 2: <code class="bg-white px-1.5 py-0.5 rounded">Kejamiyyahan</code> (6 Kolom: A – F, Seluruh 9 Kelas)</span>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="copySheetTemplate('kejamiyyahan')" id="btn-copy-kejam" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-100 text-sky-800 border border-sky-300 font-semibold transition">
+                                    Salin Tabel Kejam
+                                </button>
+                                <button onclick="downloadCsvTemplate('kejamiyyahan')" class="px-2.5 py-1 rounded-lg bg-sky-700 hover:bg-sky-800 text-white font-semibold transition">
+                                    Unduh CSV Kejam
+                                </button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto bg-white rounded-lg border border-sky-200">
+                            <table class="w-full text-left border-collapse text-[11px] whitespace-nowrap">
+                                <thead>
+                                    <tr class="bg-sky-100/70 text-sky-950 font-mono">
+                                        <th class="p-1.5 border-r">A: No_Peserta</th>
+                                        <th class="p-1.5 border-r">B: Nama_Santri</th>
+                                        <th class="p-1.5 border-r">C: Kelas</th>
+                                        <th class="p-1.5 border-r">D: Nilai_PSAS</th>
+                                        <th class="p-1.5 border-r">E: Latihan_BAB_I</th>
+                                        <th class="p-1.5">F: Latihan_BAB_II</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="font-mono text-slate-600 divide-y">
+                                    <tr>
+                                        <td class="p-1.5 border-r">PSAS-X-001</td>
+                                        <td class="p-1.5 border-r">Ahmad Fauzan</td>
+                                        <td class="p-1.5 border-r">X-A</td>
+                                        <td class="p-1.5 border-r">90</td>
+                                        <td class="p-1.5 border-r">TUNTAS</td>
+                                        <td class="p-1.5">TUNTAS</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-1.5 border-r">PSAS-X-004</td>
+                                        <td class="p-1.5 border-r">Nabila Zahra</td>
+                                        <td class="p-1.5 border-r">X-F</td>
+                                        <td class="p-1.5 border-r">84</td>
+                                        <td class="p-1.5 border-r">TUNTAS</td>
+                                        <td class="p-1.5">BELUM</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Langkah 2: Kode Apps Script -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-slate-900">2. Kode Google Apps Script (Extensions &rarr; Apps Script)</h4>
+                        <button onclick="copyAppsScript()" id="btn-copy-code" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-semibold transition">
+                            Salin Kode
+                        </button>
+                    </div>
+                    <pre id="apps-script-code" class="bg-slate-900 text-emerald-300 p-4 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed">function doGet(e) {
+  var action = (e.parameter.action || "").toString().trim().toLowerCase();
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  // Ambil tab sheet "Hadis" dan "Kejamiyyahan"
+  var sheetHadis = ss.getSheetByName("Hadis");
+  var sheetKejam = ss.getSheetByName("Kejamiyyahan");
+  var dataHadis = sheetHadis ? sheetHadis.getDataRange().getValues() : [];
+  var dataKejam = sheetKejam ? sheetKejam.getDataRange().getValues() : [];
+
+  // Ambil atau buat sheet "Pengaturan"
+  var configSheet = ss.getSheetByName("Pengaturan");
+  if (!configSheet) {
+    configSheet = ss.insertSheet("Pengaturan");
+    configSheet.getRange("A1:B5").setValues([
+      ["Kunci", "Nilai"],
+      ["wa_guru", "'6281234567890"],
+      ["madrasah", "MADRASAH ALIYAH AL-HIDAYAH"],
+      ["logo_url", ""],
+      ["teacher_pin", "'1234"]
+    ]);
+  }
+
+  function getConfig() {
+    var cfgData = configSheet.getDataRange().getValues();
+    var cfg = { wa_guru: "6281234567890", madrasah: "MADRASAH ALIYAH AL-HIDAYAH", logo_url: "", teacher_pin: "1234" };
+    for (var k = 1; k < cfgData.length; k++) {
+      if (cfgData[k][0] === "wa_guru") cfg.wa_guru = cfgData[k][1].toString().trim();
+      if (cfgData[k][0] === "madrasah") cfg.madrasah = cfgData[k][1].toString().trim();
+      if (cfgData[k][0] === "logo_url") cfg.logo_url = cfgData[k][1].toString().trim();
+      if (cfgData[k][0] === "teacher_pin") cfg.teacher_pin = cfgData[k][1].toString().trim();
+    }
+    return cfg;
+  }
+
+  if (action === "save_config") {
+    var newWa = (e.parameter.wa_guru || "").toString().trim();
+    var newMadrasah = (e.parameter.madrasah || "").toString().trim();
+    var newLogo = e.parameter.logo_url !== undefined ? e.parameter.logo_url.toString().trim() : null;
+    var newPin = (e.parameter.teacher_pin || "").toString().trim();
+    var cfgData = configSheet.getDataRange().getValues();
+    var foundWa = false;
+    var foundMadrasah = false;
+    var foundLogo = false;
+    var foundPin = false;
+
+    for (var m = 1; m < cfgData.length; m++) {
+      if (cfgData[m][0] === "wa_guru" && newWa) {
+        configSheet.getRange(m + 1, 2).setValue("'" + newWa);
+        foundWa = true;
+      }
+      if (cfgData[m][0] === "madrasah" && newMadrasah) {
+        configSheet.getRange(m + 1, 2).setValue(newMadrasah);
+        foundMadrasah = true;
+      }
+      if (cfgData[m][0] === "logo_url" && newLogo !== null) {
+        configSheet.getRange(m + 1, 2).setValue(newLogo);
+        foundLogo = true;
+      }
+      if (cfgData[m][0] === "teacher_pin" && newPin) {
+        configSheet.getRange(m + 1, 2).setValue("'" + newPin);
+        foundPin = true;
+      }
+    }
+    if (!foundWa && newWa) configSheet.appendRow(["wa_guru", "'" + newWa]);
+    if (!foundMadrasah && newMadrasah) configSheet.appendRow(["madrasah", newMadrasah]);
+    if (!foundLogo && newLogo !== null) configSheet.appendRow(["logo_url", newLogo]);
+    if (!foundPin && newPin) configSheet.appendRow(["teacher_pin", "'" + newPin]);
+
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "success",
+      config: getConfig()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  if (action === "get_config") {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "success",
+      config: getConfig()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  function isComplete(val) {
+    if (typeof val === "boolean") return val;
+    if (typeof val === "number") return val >= 75;
+    var str = (val || "").toString().trim().toUpperCase();
+    return ["TUNTAS", "YA", "SUDAH", "1", "V", "TRUE", "LULUS", "SELESAI"].indexOf(str) !== -1;
+  }
+
+  // Gabungkan data dari Tab Hadis (4 kelas) dan Tab Kejamiyyahan (9 kelas) berdasarkan No_Peserta
+  var studentsMap = {};
+  var orderedIds = [];
+
+  function ensureStudent(idRaw, namaRaw, kelasRaw) {
+    var key = idRaw.toUpperCase();
+    if (!studentsMap[key]) {
+      studentsMap[key] = {
+        no_peserta: idRaw,
+        nama: namaRaw,
+        kelas: kelasRaw,
+        has_hadis: false,
+        has_kejamiyyahan: false,
+        hadis: null,
+        kejamiyyahan: null
+      };
+      orderedIds.push(key);
+    } else {
+      if (!studentsMap[key].nama && namaRaw) studentsMap[key].nama = namaRaw;
+      if (!studentsMap[key].kelas && kelasRaw) studentsMap[key].kelas = kelasRaw;
+    }
+    return studentsMap[key];
+  }
+
+  for (var h = 1; h < dataHadis.length; h++) {
+    var rH = dataHadis[h];
+    var idH = (rH[0] || "").toString().trim();
+    if (!idH) continue;
+    var stH = ensureStudent(idH, (rH[1] || "").toString().trim(), (rH[2] || "").toString().trim());
+    var daftarNoHadis = (rH[9] || "").toString().trim();
+    var jmlHafalanRaw = rH[8];
+    var jmlHafalanNum = Number(jmlHafalanRaw);
+    if ((jmlHafalanRaw === "" || jmlHafalanRaw === null || jmlHafalanRaw === undefined) && daftarNoHadis) {
+      jmlHafalanNum = daftarNoHadis.split(",").filter(function(item) { return item.trim() !== ""; }).length;
+    }
+    stH.has_hadis = true;
+    stH.hadis = {
+      nilai_psas: Number(rH[3]) || 0,
+      tugas: {
+        asts: isComplete(rH[4]),
+        tugas_pribadi: isComplete(rH[5]),
+        tugas_kelompok: isComplete(rH[6]),
+        tugas_mencatat: isComplete(rH[7])
+      },
+      jumlah_hafalan: jmlHafalanNum || 0,
+      hadis_disetor: daftarNoHadis
+    };
+  }
+
+  for (var c = 1; c < dataKejam.length; c++) {
+    var rC = dataKejam[c];
+    var idC = (rC[0] || "").toString().trim();
+    if (!idC) continue;
+    var stC = ensureStudent(idC, (rC[1] || "").toString().trim(), (rC[2] || "").toString().trim());
+    stC.has_kejamiyyahan = true;
+    stC.kejamiyyahan = {
+      nilai_psas: Number(rC[3]) || 0,
+      tugas: {
+        latihan_bab_1: isComplete(rC[4]),
+        latihan_bab_2: isComplete(rC[5])
+      }
+    };
+  }
+
+  if (action === "all") {
+    var allStudents = orderedIds.map(function(k) { return studentsMap[k]; });
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "success",
+      data: allStudents,
+      config: getConfig()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  var idParam = (e.parameter.id || "").toString().trim().toUpperCase();
+  if (!idParam) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: "Nomor peserta tidak boleh kosong."
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  if (studentsMap[idParam]) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "success",
+      data: studentsMap[idParam],
+      config: getConfig()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  return ContentService.createTextOutput(JSON.stringify({
+    status: "error",
+    message: "Nomor peserta '" + idParam + "' tidak ditemukan."
+  })).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 px-5 py-3 border-t border-slate-100 flex justify-end shrink-0">
+                <button onclick="closeModal('guide-modal')" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 3: DASHBOARD REKAP KHUSUS GURU ================= -->
+    <div id="teacher-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col border border-slate-200 shadow-lg overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="font-bold text-sm sm:text-base text-slate-900">Dashboard Rekap Ketuntasan (Khusus Guru)</h3>
+                    <p class="text-[11px] text-slate-500">Pantau statistik kelas dan daftar santri yang memiliki tanggungan tugas</p>
+                </div>
+                <button onclick="closeModal('teacher-modal')" class="text-slate-400 hover:text-slate-700 p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Form Login PIN Guru -->
+            <div id="teacher-auth-view" class="p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                </div>
+                <h4 class="font-bold text-slate-900 text-base">Verifikasi Akses Guru</h4>
+                <p class="text-xs text-slate-500 mt-1 max-w-xs">Masukkan PIN Guru untuk membuka rekap seluruh kelas (PIN default: <code class="font-bold text-slate-700">1234</code>).</p>
+                <form onsubmit="verifyTeacherPin(event)" class="mt-4 w-full max-w-xs space-y-3">
+                    <input type="password" id="teacher-pin-input" placeholder="Masukkan PIN..." class="w-full px-4 py-2.5 text-center tracking-widest font-bold rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600">
+                    <p id="teacher-pin-error" class="hidden text-xs text-rose-600 font-semibold">PIN salah! Silakan coba lagi.</p>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold transition">
+                        Buka Rekap Kelas
+                    </button>
+                </form>
+            </div>
+
+            <!-- Konten Rekap Kelas -->
+            <div id="teacher-dashboard-view" class="hidden p-5 overflow-y-auto space-y-5">
+                <!-- Filter Kelas, Status & Pencarian Nama -->
+                <div class="flex flex-wrap items-center justify-between gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[200px]">
+                        <div class="relative flex-1 min-w-[160px] max-w-xs">
+                            <input
+                                type="text"
+                                id="teacher-search-name"
+                                oninput="renderTeacherDashboardData()"
+                                placeholder="Cari nama / no. peserta..."
+                                class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:border-emerald-600"
+                            >
+                            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+
+                        <select id="filter-kelas" onchange="renderTeacherDashboardData()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-600">
+                            <option value="ALL">Semua Kelas</option>
+                        </select>
+
+                        <select id="filter-status" onchange="renderTeacherDashboardData()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-600">
+                            <option value="ALL">Semua Status</option>
+                            <option value="INCOMPLETE">Belum Tuntas Saja</option>
+                            <option value="COMPLETE">Sudah Tuntas Semua</option>
+                        </select>
+                    </div>
+                    <button onclick="loadAllStudentsForDashboard(true)" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-semibold text-slate-700 transition shrink-0">
+                        Muat Ulang Data
+                    </button>
+                </div>
+
+                <!-- Ringkasan Statistik -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+                        <p class="text-[11px] font-bold text-slate-400 uppercase">Total Santri</p>
+                        <p id="stat-total" class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">0</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/50">
+                        <p class="text-[11px] font-bold text-emerald-700 uppercase">Tuntas Semua</p>
+                        <p id="stat-complete" class="text-xl sm:text-2xl font-black text-emerald-700 mt-0.5">0</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl border border-rose-200 bg-rose-50/50">
+                        <p class="text-[11px] font-bold text-rose-700 uppercase">Belum Tuntas</p>
+                        <p id="stat-incomplete" class="text-xl sm:text-2xl font-black text-rose-700 mt-0.5">0</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+                        <p class="text-[11px] font-bold text-slate-400 uppercase">Rata PSAS Hadis / Kejam</p>
+                        <p id="stat-avg-psas" class="text-lg sm:text-xl font-black text-slate-800 mt-0.5">0 / 0</p>
+                    </div>
+                </div>
+
+                <!-- Tabel Daftar Santri -->
+                <div id="teacher-loading" class="hidden py-8 text-center text-xs text-slate-500">
+                    Memuat seluruh data dari Spreadsheet...
+                </div>
+
+                <div id="teacher-table-container" class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                                <th class="p-2.5 font-bold">No. Peserta</th>
+                                <th class="p-2.5 font-bold">Nama Santri</th>
+                                <th class="p-2.5 font-bold">Kelas</th>
+                                <th class="p-2.5 font-bold text-center">PSAS Hadis</th>
+                                <th class="p-2.5 font-bold text-center">PSAS Kejam</th>
+                                <th class="p-2.5 font-bold">Keterangan Tanggungan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-table-body" class="divide-y divide-slate-100">
+                            <!-- Diisi via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 px-5 py-3 border-t border-slate-100 flex justify-end shrink-0">
+                <button onclick="closeModal('teacher-modal')" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // Ganti nilai scriptUrl di bawah ini dengan URL Web App Google Apps Script Anda agar permanen di semua perangkat
+        const PERMANENT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxyBkbXzoAPAVDtTQ770KdMCYz1bitPZNl21MVJMXnHBoNJliGVOPPNucksE-VCe9VLtw/exec";
+
+        const DEFAULT_CONFIG = {
+            madrasah: "MADRASAH ALIYAH AL-HIDAYAH",
+            logoUrl: "",
+            waGuru: "6281234567890",
+            teacherPin: "1234",
+            scriptUrl: PERMANENT_SCRIPT_URL.includes("PASTE_URL_WEB_APP") ? "" : PERMANENT_SCRIPT_URL
+        };
+
+        // Data bawaan dikosongkan (seluruh data diambil langsung dari Google Sheets)
+        const DEMO_STUDENTS = {};
+
+        let appConfig = { ...DEFAULT_CONFIG };
+        let cachedAllStudents = [];
+        let isTeacherAuthenticated = false;
+        let currentStudentData = null;
+        let activeSubjectTab = "hadis";
+
+        // ================= INISIALISASI SAAT HALAMAN DIMUAT =================
+        window.onload = function () {
+            loadLocalSettings();
+            applyConfigToUI();
+            if (appConfig.scriptUrl) {
+                syncConfigFromSheet();
+            }
+        };
+
+        function loadLocalSettings() {
+            try {
+                const saved = localStorage.getItem("hadis_psas_config_v3");
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appConfig = { ...DEFAULT_CONFIG, ...parsed };
+                }
+                // Pertahankan URL permanen jika sudah ditanamkan di kode
+                if (DEFAULT_CONFIG.scriptUrl) {
+                    appConfig.scriptUrl = DEFAULT_CONFIG.scriptUrl;
+                }
+            } catch (e) {
+                console.warn("Gagal membaca pengaturan lokal:", e);
+            }
+        }
+
+        function applyConfigToUI() {
+            const headerMadrasah = document.getElementById("header-madrasah");
+            if (headerMadrasah) {
+                headerMadrasah.textContent = appConfig.madrasah || DEFAULT_CONFIG.madrasah;
+            }
+            const logoContainer = document.getElementById("header-logo-container");
+            if (logoContainer) {
+                const cleanLogo = (appConfig.logoUrl || "").trim();
+                if (cleanLogo) {
+                    logoContainer.className = "w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden p-0.5";
+                    logoContainer.innerHTML = `<img src="${cleanLogo}" alt="Logo" class="w-full h-full object-contain" onerror="this.parentElement.className='w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0 font-bold text-sm'; this.parentElement.textContent='HD';">`;
+                } else {
+                    logoContainer.className = "w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0 font-bold text-sm overflow-hidden";
+                    logoContainer.textContent = "HD";
+                }
+            }
+            const badge = document.getElementById("connection-badge");
+            if (badge) {
+                if (appConfig.scriptUrl) {
+                    badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Terhubung ke Google Sheets`;
+                } else {
+                    badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Belum Terhubung ke Google Sheets`;
+                }
+            }
+        }
+
+        async function syncConfigFromSheet() {
+            if (!appConfig.scriptUrl) return;
+            try {
+                const url = `${appConfig.scriptUrl}${appConfig.scriptUrl.includes("?") ? "&" : "?"}action=get_config`;
+                const res = await fetch(url);
+                const json = await res.json();
+                if (json.status === "success" && json.config) {
+                    if (json.config.wa_guru) appConfig.waGuru = json.config.wa_guru;
+                    if (json.config.madrasah) appConfig.madrasah = json.config.madrasah;
+                    if (json.config.logo_url !== undefined) appConfig.logoUrl = json.config.logo_url;
+                    if (json.config.teacher_pin) appConfig.teacherPin = String(json.config.teacher_pin);
+                    localStorage.setItem("hadis_psas_config_v3", JSON.stringify(appConfig));
+                    applyConfigToUI();
+                }
+            } catch (e) {
+                console.warn("Gagal menyinkronkan pengaturan dari Spreadsheet:", e);
+            }
+        }
+
+        // ================= NAVIGASI MODAL =================
+        function openModal(modalId) {
+            const el = document.getElementById(modalId);
+            if (el) el.classList.remove("hidden");
+        }
+
+        function closeModal(modalId) {
+            const el = document.getElementById(modalId);
+            if (el) el.classList.add("hidden");
+        }
+
+        // ================= PENCARIAN SANTRI =================
+        function fillAndSearchDemo(demoId) {
+            const input = document.getElementById("input-no-peserta");
+            if (input) {
+                input.value = demoId;
+            }
+            handleSearch(new Event("submit"));
+        }
+
+        async function handleSearch(event) {
+            if (event) event.preventDefault();
+            const inputEl = document.getElementById("input-no-peserta");
+            const errorBox = document.getElementById("search-error");
+            const btnSearch = document.getElementById("btn-search");
+
+            const noPeserta = (inputEl.value || "").trim().toUpperCase();
+            errorBox.classList.add("hidden");
+
+            if (!noPeserta) {
+                errorBox.textContent = "Silakan masukkan Nomor Peserta PSAS terlebih dahulu.";
+                errorBox.classList.remove("hidden");
+                return;
+            }
+
+            const originalBtnHtml = btnSearch.innerHTML;
+            btnSearch.disabled = true;
+            btnSearch.innerHTML = `<span>Mencari Data...</span>`;
+
+            try {
+                const studentData = await fetchStudentData(noPeserta);
+                currentStudentData = normalizeStudentRecord(studentData);
+                // Pilih tab default otomatis berdasarkan mata pelajaran yang dimiliki santri
+                activeSubjectTab = currentStudentData.has_hadis ? "hadis" : "kejamiyyahan";
+                renderStudentResult(currentStudentData, activeSubjectTab);
+                document.getElementById("search-view").classList.add("hidden");
+                document.getElementById("result-view").classList.remove("hidden");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } catch (err) {
+                errorBox.textContent = err.message || "Data tidak ditemukan.";
+                errorBox.classList.remove("hidden");
+            } finally {
+                btnSearch.disabled = false;
+                btnSearch.innerHTML = originalBtnHtml;
+            }
+        }
+
+        async function fetchStudentData(noPeserta) {
+            if (!appConfig.scriptUrl) {
+                throw new Error("Koneksi Google Sheets belum dikonfigurasi. Silakan masukkan URL Web App Apps Script pada menu Pengaturan atau variabel PERMANENT_SCRIPT_URL.");
+            }
+
+            if (!appConfig.scriptUrl.includes("/exec")) {
+                throw new Error("Format URL Web App tidak valid. Pastikan URL berakhiran '/exec' (bukan '/dev' atau link spreadsheet biasa).");
+            }
+
+            const url = `${appConfig.scriptUrl}${appConfig.scriptUrl.includes("?") ? "&" : "?"}id=${encodeURIComponent(noPeserta)}`;
+            let response;
+            try {
+                response = await fetch(url, { redirect: "follow" });
+            } catch (networkErr) {
+                throw new Error("Gagal terhubung ke Google Apps Script (Failed to fetch). Pastikan saat Deploy di Apps Script bagian 'Who has access' sudah dipilih 'Anyone (Siapa saja)' dan koneksi internet aktif.");
+            }
+            if (!response.ok) {
+                throw new Error(`Server Google Sheets merespons dengan status error (${response.status}).`);
+            }
+            const result = await response.json();
+            if (result.status !== "success" || !result.data) {
+                throw new Error(result.message || `Nomor peserta "${noPeserta}" tidak ditemukan.`);
+            }
+            if (result.config) {
+                if (result.config.wa_guru) appConfig.waGuru = result.config.wa_guru;
+                if (result.config.madrasah) appConfig.madrasah = result.config.madrasah;
+                if (result.config.logo_url !== undefined) appConfig.logoUrl = result.config.logo_url;
+                if (result.config.teacher_pin) appConfig.teacherPin = String(result.config.teacher_pin);
+                applyConfigToUI();
+            }
+            return result.data;
+        }
+
+        function resetToSearch() {
+            document.getElementById("result-view").classList.add("hidden");
+            document.getElementById("search-view").classList.remove("hidden");
+            document.getElementById("search-error").classList.add("hidden");
+            const inputEl = document.getElementById("input-no-peserta");
+            if (inputEl) inputEl.focus();
+        }
+
+        // Menjamin kompatibilitas data 2 tab sheet maupun format lama
+        function normalizeStudentRecord(raw) {
+            const hasHadis = raw.has_hadis !== undefined ? Boolean(raw.has_hadis) : Boolean(raw.hadis || raw.nilai_psas !== undefined);
+            const hasKejam = raw.has_kejamiyyahan !== undefined ? Boolean(raw.has_kejamiyyahan) : Boolean(raw.kejamiyyahan);
+
+            return {
+                no_peserta: raw.no_peserta || "-",
+                nama: raw.nama || "-",
+                kelas: raw.kelas || "-",
+                has_hadis: hasHadis,
+                has_kejamiyyahan: hasKejam,
+                hadis: hasHadis ? (raw.hadis || {
+                    nilai_psas: Number(raw.nilai_psas) || 0,
+                    tugas: raw.tugas || {},
+                    jumlah_hafalan: Number(raw.jumlah_hafalan) || 0,
+                    hadis_disetor: raw.hadis_disetor || ""
+                }) : null,
+                kejamiyyahan: hasKejam ? (raw.kejamiyyahan || {
+                    nilai_psas: 0,
+                    tugas: {}
+                }) : null
+            };
+        }
+
+        function switchSubjectTab(subject) {
+            if (!currentStudentData) return;
+            if (subject === "hadis" && !currentStudentData.has_hadis) return;
+            if (subject === "kejamiyyahan" && !currentStudentData.has_kejamiyyahan) return;
+            activeSubjectTab = subject;
+            renderStudentResult(currentStudentData, activeSubjectTab);
+        }
+
+        function getMissingTasksBySubject(student, subject) {
+            const data = normalizeStudentRecord(student);
+            if (subject === "hadis" && !data.has_hadis) return [];
+            if (subject === "kejamiyyahan" && !data.has_kejamiyyahan) return [];
+
+            const subjData = data[subject] || {};
+            const tugas = subjData.tugas || {};
+            const missing = [];
+
+            if (subject === "hadis") {
+                if (!tugas.asts) missing.push("ASTS");
+                if (!tugas.tugas_pribadi) missing.push("Tugas Pribadi");
+                if (!tugas.tugas_kelompok) missing.push("Tugas Kelompok");
+                if (!tugas.tugas_mencatat) missing.push("Tugas Mencatat");
+
+                const setoran = Math.min(8, Math.max(0, Number(subjData.jumlah_hafalan) || 0));
+                if (setoran < 6) {
+                    missing.push(`Hafalan Hadis (${setoran}/8)`);
+                }
+            } else if (subject === "kejamiyyahan") {
+                if (!tugas.latihan_bab_1) missing.push("Latihan BAB I");
+                if (!tugas.latihan_bab_2) missing.push("Latihan BAB II");
+            }
+            return missing;
+        }
+
+        function renderStudentResult(rawStudent, preferredSubject = "hadis") {
+            const student = normalizeStudentRecord(rawStudent);
+
+            // Tentukan tab aktif yang valid sesuai data santri
+            let subject = preferredSubject;
+            if (subject === "hadis" && !student.has_hadis && student.has_kejamiyyahan) {
+                subject = "kejamiyyahan";
+            } else if (subject === "kejamiyyahan" && !student.has_kejamiyyahan && student.has_hadis) {
+                subject = "hadis";
+            }
+            activeSubjectTab = subject;
+
+            const isHadis = subject === "hadis";
+            const subjData = (isHadis ? student.hadis : student.kejamiyyahan) || { nilai_psas: 0, tugas: {} };
+            const tugas = subjData.tugas || {};
+            const mapelTitle = isHadis ? "Hadis" : "Kejamiyyahan";
+
+            // Identitas & Nilai PSAS sesuai tab aktif
+            document.getElementById("res-nama").textContent = student.nama || "-";
+            document.getElementById("res-no-peserta").textContent = student.no_peserta || "-";
+            document.getElementById("res-kelas").textContent = student.kelas || "-";
+            document.getElementById("res-mapel-subtitle").textContent = `Hasil Penilaian Mata Pelajaran ${mapelTitle}`;
+            document.getElementById("res-psas-label").textContent = `Nilai PSAS ${mapelTitle}`;
+            document.getElementById("res-nilai-psas").textContent = Number(subjData.nilai_psas) || 0;
+            document.getElementById("res-tasks-heading").textContent = `Rekap Ketuntasan Tugas Harian (${mapelTitle})`;
+
+            // Pengaturan tampilan Tab Dinamis (2 Tab vs 1 Mapel Tunggal)
+            const tabsBar = document.getElementById("subject-tabs-bar");
+            const singleBar = document.getElementById("single-subject-bar");
+            const hasBothSubjects = student.has_hadis && student.has_kejamiyyahan;
+
+            if (hasBothSubjects) {
+                tabsBar.classList.remove("hidden");
+                singleBar.classList.add("hidden");
+
+                const btnHadis = document.getElementById("tab-btn-hadis");
+                const btnKejam = document.getElementById("tab-btn-kejamiyyahan");
+                const dotHadis = document.getElementById("tab-dot-hadis");
+                const dotKejam = document.getElementById("tab-dot-kejamiyyahan");
+
+                const missingHadis = getMissingTasksBySubject(student, "hadis");
+                const missingKejam = getMissingTasksBySubject(student, "kejamiyyahan");
+
+                dotHadis.className = `w-2 h-2 rounded-full ${missingHadis.length === 0 ? "bg-emerald-500" : "bg-rose-500"}`;
+                dotKejam.className = `w-2 h-2 rounded-full ${missingKejam.length === 0 ? "bg-emerald-500" : "bg-rose-500"}`;
+
+                if (isHadis) {
+                    btnHadis.className = "flex-1 py-2.5 px-4 rounded-t-xl text-xs sm:text-sm font-bold border-t border-x transition flex items-center justify-center gap-2 bg-white text-emerald-800 border-slate-200 -mb-px";
+                    btnKejam.className = "flex-1 py-2.5 px-4 rounded-t-xl text-xs sm:text-sm font-bold border-t border-x transition flex items-center justify-center gap-2 bg-slate-100/80 text-slate-500 border-transparent hover:text-slate-800";
+                } else {
+                    btnKejam.className = "flex-1 py-2.5 px-4 rounded-t-xl text-xs sm:text-sm font-bold border-t border-x transition flex items-center justify-center gap-2 bg-white text-emerald-800 border-slate-200 -mb-px";
+                    btnHadis.className = "flex-1 py-2.5 px-4 rounded-t-xl text-xs sm:text-sm font-bold border-t border-x transition flex items-center justify-center gap-2 bg-slate-100/80 text-slate-500 border-transparent hover:text-slate-800";
+                }
+            } else {
+                tabsBar.classList.add("hidden");
+                singleBar.classList.remove("hidden");
+                document.getElementById("single-subject-label").textContent = `Mata Pelajaran: ${mapelTitle}`;
+            }
+
+            // Susun daftar komponen tugas sesuai tab
+            const taskItems = [];
+
+            if (isHadis) {
+                taskItems.push(
+                    {
+                        label: "ASTS (Asesmen Sumatif Tengah Semester)",
+                        sub: "Penilaian tengah semester hadis",
+                        done: Boolean(tugas.asts),
+                        shortName: "ASTS"
+                    },
+                    {
+                        label: "Tugas Pribadi",
+                        sub: "Tugas mandiri harian",
+                        done: Boolean(tugas.tugas_pribadi),
+                        shortName: "Tugas Pribadi"
+                    },
+                    {
+                        label: "Tugas Kelompok",
+                        sub: "Diskusi & kerja kelompok",
+                        done: Boolean(tugas.tugas_kelompok),
+                        shortName: "Tugas Kelompok"
+                    },
+                    {
+                        label: "Tugas Mencatat",
+                        sub: "Kelengkapan buku catatan hadis",
+                        done: Boolean(tugas.tugas_mencatat),
+                        shortName: "Tugas Mencatat"
+                    }
+                );
+
+                const totalHadits = 8;
+                const minTuntasHadits = 6;
+                const rawDisetorStr = (subjData.hadis_disetor || "").toString().trim();
+                const parsedDisetorNums = rawDisetorStr
+                    ? rawDisetorStr.split(/[,;]+/).map(s => s.trim()).filter(Boolean)
+                    : [];
+                const setoranHadits = Math.min(
+                    totalHadits,
+                    Math.max(0, Number(subjData.jumlah_hafalan) || parsedDisetorNums.length || 0)
+                );
+                const isHafalanTuntas = setoranHadits >= minTuntasHadits;
+
+                // Buat badge nomor hadis 1 s.d. 8 jika guru mengisi daftar nomor hadis yang disetorkan
+                let detailNoHadisHtml = "";
+                if (parsedDisetorNums.length > 0) {
+                    const badges = [];
+                    for (let n = 1; n <= totalHadits; n++) {
+                        const isDoneNum = parsedDisetorNums.includes(String(n));
+                        badges.push(
+                            isDoneNum
+                                ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono text-[10px] font-bold" title="Hadis No. ${n} Sudah Disetor">✓ Hadis ${n}</span>`
+                                : `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-100 text-slate-400 border border-slate-200 font-mono text-[10px]" title="Hadis No. ${n} Belum Disetor">Hadis ${n}</span>`
+                        );
+                    }
+                    detailNoHadisHtml = `
+                        <div class="mt-2 pt-2 border-t border-slate-100">
+                            <span class="block text-[10px] font-semibold text-slate-500 mb-1">Rincian Setoran Nomor Hadis:</span>
+                            <div class="flex flex-wrap gap-1">${badges.join("")}</div>
+                        </div>
+                    `;
+                }
+
+                const disetorInfoShort = parsedDisetorNums.length > 0
+                    ? ` (Sudah setor Hadis No. ${parsedDisetorNums.join(", ")})`
+                    : "";
+
+                taskItems.push({
+                    label: "Hafalan Hadis",
+                    sub: `Setoran ${setoranHadits} dari ${totalHadits} Hadis (Minimal ${minTuntasHadits} Hadis)`,
+                    extraHtml: detailNoHadisHtml,
+                    done: isHafalanTuntas,
+                    shortName: `Hafalan Hadis (${setoranHadits}/${totalHadits})${disetorInfoShort}`
+                });
+            } else {
+                taskItems.push(
+                    {
+                        label: "Latihan BAB I",
+                        sub: "Latihan soal materi BAB I Kejamiyyahan",
+                        done: Boolean(tugas.latihan_bab_1),
+                        shortName: "Latihan BAB I"
+                    },
+                    {
+                        label: "Latihan BAB II",
+                        sub: "Latihan soal materi BAB II Kejamiyyahan",
+                        done: Boolean(tugas.latihan_bab_2),
+                        shortName: "Latihan BAB II"
+                    }
+                );
+            }
+
+            const tasksListEl = document.getElementById("tasks-list");
+            tasksListEl.innerHTML = "";
+
+            const missingTasks = [];
+
+            taskItems.forEach(item => {
+                if (!item.done) {
+                    missingTasks.push(item.shortName);
+                }
+
+                const statusBadge = item.done
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+                           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                           Tuntas
+                       </span>`
+                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold border border-rose-200">
+                           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                           Belum
+                       </span>`;
+
+                tasksListEl.innerHTML += `
+                    <div class="p-3.5 sm:px-4 bg-white flex items-start justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs sm:text-sm font-semibold text-slate-800">${item.label}</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">${item.sub}</p>
+                            ${item.extraHtml || ""}
+                        </div>
+                        <div class="shrink-0 pt-0.5">
+                            ${statusBadge}
+                        </div>
+                    </div>
+                `;
+            });
+
+            const badgeKeseluruhan = document.getElementById("res-badge-keseluruhan");
+            const noteBox = document.getElementById("teacher-note-box");
+
+            if (missingTasks.length === 0) {
+                badgeKeseluruhan.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+                badgeKeseluruhan.textContent = "Semua Tugas Tuntas";
+
+                noteBox.className = "mt-5 p-4 rounded-xl border border-emerald-200 bg-emerald-50/60 text-emerald-900 text-xs leading-relaxed";
+                noteBox.innerHTML = `
+                    <p class="font-bold">Alhamdulillah, seluruh tugas harian mata pelajaran ${mapelTitle} telah tuntas.</p>
+                    <p class="mt-1 text-emerald-800">${hasBothSubjects ? "Pertahankan semangat belajar Anda. Jangan lupa cek juga tab mata pelajaran lainnya di atas." : "Pertahankan prestasi dan semangat belajar Anda."}</p>
+                `;
+            } else {
+                badgeKeseluruhan.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800";
+                badgeKeseluruhan.textContent = `${missingTasks.length} Tanggungan Belum Tuntas`;
+
+                const waPhone = (appConfig.waGuru || DEFAULT_CONFIG.waGuru).replace(/[^0-9]/g, "");
+                const waText = encodeURIComponent(
+                    `Assalamu'alaikum Ustadz/Ustadzah, saya *${student.nama}* (No. Peserta: ${student.no_peserta}, Kelas: ${student.kelas}) ingin mengonfirmasi penyelesaian tanggungan tugas harian Mapel *${mapelTitle}* berikut:\n- ${missingTasks.join("\n- ")}\n\nMohon arahannya. Terima kasih.`
+                );
+                const waLink = `https://wa.me/${waPhone}?text=${waText}`;
+
+                noteBox.className = "mt-5 p-4 rounded-xl border border-rose-200 bg-rose-50/60 text-rose-900 text-xs leading-relaxed";
+                noteBox.innerHTML = `
+                    <p class="font-bold">Catatan Guru (Tanggungan Mapel ${mapelTitle}):</p>
+                    <p class="mt-1 text-rose-800">Anda masih memiliki tanggungan yang belum tuntas pada: <strong>${missingTasks.join(", ")}</strong>. Segera selesaikan dan konfirmasikan kepada guru pengampu.</p>
+                    <p class="mt-2 px-3 py-1.5 rounded-lg bg-rose-100/80 border border-rose-200 text-rose-950 font-semibold">
+                        Batas Waktu: Tugas dikumpulkan paling lambat tanggal <strong>14 Desember 2026</strong>.
+                    </p>
+                    <div class="mt-3 no-print">
+                        <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shadow-sm">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                            </svg>
+                            <span>Konfirmasi Tugas ${mapelTitle} via WhatsApp</span>
+                        </a>
+                    </div>
+                `;
+            }
+        }
+
+        // ================= PENGATURAN & PIN GURU =================
+        function openSettingsModal() {
+            document.getElementById("settings-saved-msg").classList.add("hidden");
+            document.getElementById("settings-pin-error").classList.add("hidden");
+            document.getElementById("settings-pin-input").value = "";
+
+            if (isTeacherAuthenticated) {
+                showSettingsForm();
+            } else {
+                document.getElementById("settings-auth-view").classList.remove("hidden");
+                document.getElementById("settings-form-view").classList.add("hidden");
+            }
+            openModal("settings-modal");
+        }
+
+        function verifySettingsPin(event) {
+            event.preventDefault();
+            const enteredPin = document.getElementById("settings-pin-input").value.trim();
+            const currentPin = appConfig.teacherPin || DEFAULT_CONFIG.teacherPin;
+            if (enteredPin === currentPin) {
+                isTeacherAuthenticated = true;
+                document.getElementById("settings-pin-error").classList.add("hidden");
+                showSettingsForm();
+            } else {
+                document.getElementById("settings-pin-error").classList.remove("hidden");
+            }
+        }
+
+        function showSettingsForm() {
+            document.getElementById("settings-auth-view").classList.add("hidden");
+            document.getElementById("settings-form-view").classList.remove("hidden");
+            document.getElementById("input-madrasah").value = appConfig.madrasah || DEFAULT_CONFIG.madrasah;
+            document.getElementById("input-logo-url").value = appConfig.logoUrl || "";
+            document.getElementById("input-wa-guru").value = appConfig.waGuru || DEFAULT_CONFIG.waGuru;
+            document.getElementById("input-teacher-pin").value = appConfig.teacherPin || DEFAULT_CONFIG.teacherPin;
+            document.getElementById("input-script-url").value = appConfig.scriptUrl || "";
+        }
+
+        async function saveSettings() {
+            const btnSave = document.getElementById("btn-save-settings");
+            const savedMsg = document.getElementById("settings-saved-msg");
+            const newMadrasah = document.getElementById("input-madrasah").value.trim() || DEFAULT_CONFIG.madrasah;
+            const newLogoUrl = document.getElementById("input-logo-url").value.trim();
+            const newWa = document.getElementById("input-wa-guru").value.trim().replace(/[^0-9]/g, "") || DEFAULT_CONFIG.waGuru;
+            const newPin = document.getElementById("input-teacher-pin").value.trim() || DEFAULT_CONFIG.teacherPin;
+            const newUrl = document.getElementById("input-script-url").value.trim();
+
+            appConfig = {
+                madrasah: newMadrasah,
+                logoUrl: newLogoUrl,
+                waGuru: newWa,
+                teacherPin: newPin,
+                scriptUrl: newUrl
+            };
+
+            localStorage.setItem("hadis_psas_config_v3", JSON.stringify(appConfig));
+            applyConfigToUI();
+
+            if (newUrl) {
+                btnSave.disabled = true;
+                btnSave.textContent = "Menyimpan...";
+                try {
+                    const saveUrl = `${newUrl}${newUrl.includes("?") ? "&" : "?"}action=save_config&wa_guru=${encodeURIComponent(newWa)}&madrasah=${encodeURIComponent(newMadrasah)}&logo_url=${encodeURIComponent(newLogoUrl)}&teacher_pin=${encodeURIComponent(newPin)}`;
+                    await fetch(saveUrl);
+                } catch (e) {
+                    console.warn("Gagal menyimpan config ke Spreadsheet:", e);
+                } finally {
+                    btnSave.disabled = false;
+                    btnSave.textContent = "Simpan";
+                }
+            }
+
+            if (currentStudentData) {
+                renderStudentResult(currentStudentData, activeSubjectTab);
+            }
+
+            savedMsg.classList.remove("hidden");
+            setTimeout(() => {
+                savedMsg.classList.add("hidden");
+                closeModal("settings-modal");
+            }, 900);
+        }
+
+        // ================= DASHBOARD REKAP GURU =================
+        function openTeacherDashboard() {
+            document.getElementById("teacher-pin-error").classList.add("hidden");
+            document.getElementById("teacher-pin-input").value = "";
+
+            if (isTeacherAuthenticated) {
+                document.getElementById("teacher-auth-view").classList.add("hidden");
+                document.getElementById("teacher-dashboard-view").classList.remove("hidden");
+                loadAllStudentsForDashboard(false);
+            } else {
+                document.getElementById("teacher-auth-view").classList.remove("hidden");
+                document.getElementById("teacher-dashboard-view").classList.add("hidden");
+            }
+            openModal("teacher-modal");
+        }
+
+        function verifyTeacherPin(event) {
+            event.preventDefault();
+            const enteredPin = document.getElementById("teacher-pin-input").value.trim();
+            const currentPin = appConfig.teacherPin || DEFAULT_CONFIG.teacherPin;
+            if (enteredPin === currentPin) {
+                isTeacherAuthenticated = true;
+                document.getElementById("teacher-pin-error").classList.add("hidden");
+                document.getElementById("teacher-auth-view").classList.add("hidden");
+                document.getElementById("teacher-dashboard-view").classList.remove("hidden");
+                loadAllStudentsForDashboard(false);
+            } else {
+                document.getElementById("teacher-pin-error").classList.remove("hidden");
+            }
+        }
+
+        async function loadAllStudentsForDashboard(forceReload) {
+            if (!forceReload && cachedAllStudents.length > 0) {
+                populateClassFilter();
+                renderTeacherDashboardData();
+                return;
+            }
+
+            const loadingEl = document.getElementById("teacher-loading");
+            const tableContainer = document.getElementById("teacher-table-container");
+            loadingEl.classList.remove("hidden");
+            tableContainer.classList.add("hidden");
+
+            try {
+                if (!appConfig.scriptUrl) {
+                    cachedAllStudents = [];
+                } else {
+                    const url = `${appConfig.scriptUrl}${appConfig.scriptUrl.includes("?") ? "&" : "?"}action=all`;
+                    const res = await fetch(url);
+                    const json = await res.json();
+                    if (json.status === "success" && Array.isArray(json.data)) {
+                        cachedAllStudents = json.data;
+                    } else {
+                        cachedAllStudents = [];
+                    }
+                }
+                populateClassFilter();
+                renderTeacherDashboardData();
+            } catch (e) {
+                console.error("Gagal memuat rekap dashboard:", e);
+            } finally {
+                loadingEl.classList.add("hidden");
+                tableContainer.classList.remove("hidden");
+            }
+        }
+
+        function populateClassFilter() {
+            const selectEl = document.getElementById("filter-kelas");
+            const currentVal = selectEl.value;
+            const classes = [...new Set(cachedAllStudents.map(s => (s.kelas || "").trim()).filter(Boolean))].sort();
+            selectEl.innerHTML = `<option value="ALL">Semua Kelas</option>`;
+            classes.forEach(cls => {
+                selectEl.innerHTML += `<option value="${cls}">${cls}</option>`;
+            });
+            if (classes.includes(currentVal)) {
+                selectEl.value = currentVal;
+            }
+        }
+
+        function evaluateStudentSummary(rawStudent) {
+            const s = normalizeStudentRecord(rawStudent);
+            const missingHadis = s.has_hadis ? getMissingTasksBySubject(s, "hadis") : [];
+            const missingKejam = s.has_kejamiyyahan ? getMissingTasksBySubject(s, "kejamiyyahan") : [];
+            const combined = [];
+
+            if (s.has_hadis && missingHadis.length > 0) {
+                combined.push(`Hadis: ${missingHadis.join(", ")}`);
+            }
+            if (s.has_kejamiyyahan && missingKejam.length > 0) {
+                combined.push(`Kejamiyyahan: ${missingKejam.join(", ")}`);
+            }
+
+            return {
+                isComplete: combined.length === 0,
+                missingList: combined,
+                hasHadis: s.has_hadis,
+                hasKejam: s.has_kejamiyyahan,
+                psasHadis: s.has_hadis ? (Number(s.hadis.nilai_psas) || 0) : null,
+                psasKejam: s.has_kejamiyyahan ? (Number(s.kejamiyyahan.nilai_psas) || 0) : null
+            };
+        }
+
+        function renderTeacherDashboardData() {
+            const selectedKelas = document.getElementById("filter-kelas").value;
+            const selectedStatus = document.getElementById("filter-status").value;
+            const searchQuery = (document.getElementById("teacher-search-name")?.value || "").trim().toLowerCase();
+
+            let filteredByClass = cachedAllStudents;
+            if (selectedKelas !== "ALL") {
+                filteredByClass = cachedAllStudents.filter(s => (s.kelas || "").trim() === selectedKelas);
+            }
+
+            let completeCount = 0;
+            let incompleteCount = 0;
+            let totalPsasHadis = 0;
+            let countHadis = 0;
+            let totalPsasKejam = 0;
+            let countKejam = 0;
+
+            filteredByClass.forEach(s => {
+                const evalRes = evaluateStudentSummary(s);
+                if (evalRes.isComplete) completeCount++;
+                else incompleteCount++;
+                if (evalRes.hasHadis && evalRes.psasHadis !== null) {
+                    totalPsasHadis += evalRes.psasHadis;
+                    countHadis++;
+                }
+                if (evalRes.hasKejam && evalRes.psasKejam !== null) {
+                    totalPsasKejam += evalRes.psasKejam;
+                    countKejam++;
+                }
+            });
+
+            document.getElementById("stat-total").textContent = filteredByClass.length;
+            document.getElementById("stat-complete").textContent = completeCount;
+            document.getElementById("stat-incomplete").textContent = incompleteCount;
+            const avgHadis = countHadis > 0 ? Math.round(totalPsasHadis / countHadis) : "-";
+            const avgKejam = countKejam > 0 ? Math.round(totalPsasKejam / countKejam) : "-";
+            document.getElementById("stat-avg-psas").textContent = `${avgHadis} / ${avgKejam}`;
+
+            const finalRows = filteredByClass.filter(s => {
+                const evalRes = evaluateStudentSummary(s);
+                if (selectedStatus === "COMPLETE" && !evalRes.isComplete) return false;
+                if (selectedStatus === "INCOMPLETE" && evalRes.isComplete) return false;
+                if (searchQuery) {
+                    const namaMatch = (s.nama || "").toLowerCase().includes(searchQuery);
+                    const idMatch = (s.no_peserta || "").toLowerCase().includes(searchQuery);
+                    if (!namaMatch && !idMatch) return false;
+                }
+                return true;
+            });
+
+            const tbody = document.getElementById("teacher-table-body");
+            tbody.innerHTML = "";
+
+            if (finalRows.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="p-6 text-center text-slate-400">Tidak ada data santri yang sesuai pencarian atau filter.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            finalRows.forEach(s => {
+                const evalRes = evaluateStudentSummary(s);
+                const statusCell = evalRes.isComplete
+                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold">✓ Tuntas</span>`
+                    : `<span class="text-rose-700 font-semibold">${evalRes.missingList.join(" | ")}</span>`;
+
+                const hadisDisplay = evalRes.hasHadis ? evalRes.psasHadis : `<span class="text-slate-300 font-normal">-</span>`;
+                const kejamDisplay = evalRes.hasKejam ? evalRes.psasKejam : `<span class="text-slate-300 font-normal">-</span>`;
+
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50">
+                        <td class="p-2.5 font-mono font-semibold text-slate-700">${s.no_peserta}</td>
+                        <td class="p-2.5 font-bold text-slate-900">${s.nama}</td>
+                        <td class="p-2.5 text-slate-600">${s.kelas}</td>
+                        <td class="p-2.5 text-center font-bold text-slate-800">${hadisDisplay}</td>
+                        <td class="p-2.5 text-center font-bold text-slate-800">${kejamDisplay}</td>
+                        <td class="p-2.5">${statusCell}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        // ================= UTILITAS TEMPLATE SPREADSHEET =================
+        function getSheetTemplateRows(subject = "hadis") {
+            if (subject === "kejamiyyahan") {
+                return [
+                    ["No_Peserta", "Nama_Santri", "Kelas", "Nilai_PSAS", "Latihan_BAB_I", "Latihan_BAB_II"],
+                    ["PSAS-X-001", "Ahmad Fauzan Al-Ghifari", "X-A", "90", "TUNTAS", "TUNTAS"],
+                    ["PSAS-X-002", "Siti Aisyah Humaira", "X-B", "75", "TUNTAS", "BELUM"],
+                    ["PSAS-X-004", "Nabila Zahra Putri", "X-F", "84", "TUNTAS", "BELUM"]
+                ];
+            }
+            return [
+                ["No_Peserta", "Nama_Santri", "Kelas", "Nilai_PSAS", "ASTS", "Tugas_Pribadi", "Tugas_Kelompok", "Tugas_Mencatat", "Jml_Hafalan", "No_Hadis_Disetor"],
+                ["PSAS-X-001", "Ahmad Fauzan Al-Ghifari", "X-A", "88", "TUNTAS", "TUNTAS", "TUNTAS", "TUNTAS", "8", "1, 2, 3, 4, 5, 6, 7, 8"],
+                ["PSAS-X-002", "Siti Aisyah Humaira", "X-B", "68", "TUNTAS", "TUNTAS", "BELUM", "BELUM", "4", "1, 2, 4, 6"]
+            ];
+        }
+
+        function copyTextFallback(text, btnEl, originalText, successText) {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                if (btnEl) {
+                    btnEl.textContent = successText;
+                    setTimeout(() => { btnEl.textContent = originalText; }, 1800);
+                }
+            } catch (e) {
+                console.error("Gagal menyalin teks:", e);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copySheetTemplate(subject = "hadis") {
+            const rows = getSheetTemplateRows(subject);
+            const tsv = rows.map(r => r.join("\t")).join("\n");
+            const btnId = subject === "kejamiyyahan" ? "btn-copy-kejam" : "btn-copy-hadis";
+            const defaultLabel = subject === "kejamiyyahan" ? "Salin Tabel Kejam" : "Salin Tabel Hadis";
+            const btn = document.getElementById(btnId);
+            copyTextFallback(tsv, btn, defaultLabel, "Tersalin!");
+        }
+
+        function downloadCsvTemplate(subject = "hadis") {
+            const rows = getSheetTemplateRows(subject);
+            const csv = rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = subject === "kejamiyyahan"
+                ? "Template_Sheet_Kejamiyyahan_9Kelas.csv"
+                : "Template_Sheet_Hadis_4Kelas.csv";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function copyAppsScript() {
+            const codeEl = document.getElementById("apps-script-code");
+            const btn = document.getElementById("btn-copy-code");
+            if (codeEl) {
+                copyTextFallback(codeEl.textContent, btn, "Salin Kode", "Kode Tersalin!");
+            }
+        }
+    </script>
+</body>
+</html>
